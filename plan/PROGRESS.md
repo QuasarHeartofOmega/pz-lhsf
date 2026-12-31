@@ -11,3 +11,4 @@
 | 2027-01-01 | P07 | PLAN.md (мастер-таблица 23 шагов, шлюзы фаз, константы) + steps/PHASE0.md (S01–S02) + steps/PHASE1.md (S03–S07), 7 разделов шаблона на шаг |
 | 2027-01-01 | P08 | steps/PHASE2.md (S08 UI, S09 подход/барьер, S10 финал, S11 СМОУК#1) + steps/PHASE3.md (S12 lease, S13 зомби, S14 одежда, S15 персистентность, S16 СМОУК#2) |
 | 2027-01-01 | P09 | steps/PHASE4.md (S17 перки/статы/опции, S18 СМОУК#3) + PHASE5.md (S19 адаптер A-Life, S20 CompanionDogs/GUID, S21 СМОУК#4) + PHASE6.md (S22 некро/ADR, S23 соло) |
+| 2027-01-01 | P10 | валидация tools/validate_plan.py: VALIDATION OK, checks=736 errors=0; план построения завершён (P01–P10 done) |

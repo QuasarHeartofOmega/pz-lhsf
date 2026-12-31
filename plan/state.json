@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T16:24:55Z",
+  "updated_at": "2027-01-01T16:26:17Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -11,7 +11,7 @@
     "P07": "done",
     "P08": "done",
     "P09": "done",
-    "P10": "pending"
+    "P10": "done"
   },
   "steps": [
     {
@@ -387,5 +387,5 @@
   },
   "human_pending": [],
   "open_questions": [],
-  "notes": "P09 выполнен: steps/PHASE4.md (S17–S18), PHASE5.md (S19–S21), PHASE6.md (S22–S23, live|skip, ADR при skip). Все 23 шага расписаны. Следующая единица P10 (валидация плана python3 + результат в PROGRESS.md)."
+  "notes": "P10 выполнен: tools/validate_plan.py — VALIDATION OK, checks=736 errors=0 (файлы, state.json, S01–S23, зависимости без циклов, 7 разделов и ≤60 строк на шаг, R1–R12, мастер-таблица, H1–H5, PROGRESS). План построения завершён (P01–P10 done). Дальше — реализация по шагам, начиная с S01 (PHASE0)."
 }
