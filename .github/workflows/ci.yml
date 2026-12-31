@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [v0.1-alpha]
+  pull_request:
+    branches: [v0.1-alpha]
+
+jobs:
+  skeleton:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Lua 5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+
+      - name: Syntax check — luac5.1 -p on all .lua
+        run: find 42/media tests -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+
+      - name: Behavioral tests — lua5.1 tests/test_*.lua
+        run: |
+          for t in tests/test_*.lua; do
+            echo "== $t"
+            lua5.1 "$t" || exit 1
+          done
+
+      - name: Asset manifest verification
+        run: python3 tools/verify_assets.py
+
+      - name: Guards — gates only in Gates.lua; NET_MODULE transport; credits headers
+        run: python3 tools/ci_guards.py

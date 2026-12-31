@@ -1,6 +1,6 @@
 # Let's have some fun (LHSF)
 
-> **v0.0-alpha — ТОЛЬКО АССЕТЫ, играть нечем. Рабочая ветка [v0.1-alpha](https://github.com/QuasarHeartofOmega/pz-lhsf/tree/v0.1-alpha).**
+> **ALPHA — каркас, геймплея ещё нет.** Серверно-авторитетная архитектура, протокол v1, поведенческие тесты. Игровые срезы — по дорожной карте ниже.
 
 > **Оригинал и авторы** (полностью: [CREDITS.md](CREDITS.md), [NOTICE.md](NOTICE.md))
 > Оригинал B41 — [LLZomboLewd](https://github.com/G-Vodan/LLZomboLewd) @ `96976e9` (2022-02-22), [wiki фреймворка](https://github.com/G-Vodan/LLZomboLewd/wiki/Project-Zombolewd-Framework).
@@ -10,20 +10,34 @@
 
 > **НЕ включать одновременно с оригинальным ZomboLewdFramework** — оба перекрывают одни текстуры, `fileGuidTable.xml` и имена анимаций.
 
-## Что в ветке
+## Ветки
 
-- `42/` — корень мода (`mod.info`, `Credits.txt`, `poster.png`). **B42-ассеты не импортированы**: [42/ASSETS_MISSING.md](42/ASSETS_MISSING.md). B41-ассеты вместо B42 не подставляются.
-- `legacy-b41/` — ассеты B41 (AnimSets, anims_X, scripts, sound, texturepacks, ui) справочно, вне paths мода. Без Lua-логики.
-- `ASSET_MANIFEST.md` + `tools/asset_manifest.json` — путь, размер, sha256, источник, категория каждого ассета.
-- `tools/gen_manifest.py` — генератор; `tools/verify_assets.py` — проверка (exit 1 при расхождении).
-- `.github/workflows/assets.yml` — CI: verify_assets + guards (никакой Lua-логики в `42/media/lua`; sha256 `fileGuidTable.xml`; неизменность `m_Name`/`m_AnimName` в AnimSets).
+- [upstream-original](https://github.com/QuasarHeartofOmega/pz-lhsf/tree/upstream-original) — оригиналы B41/B42 как есть, без правок.
+- [v0.0-alpha](https://github.com/QuasarHeartofOmega/pz-lhsf/tree/v0.0-alpha) — только ассеты, вся логика вырезана.
+- **v0.1-alpha (эта, default)** — каркас новой архитектуры.
 
-## Ссылки
+Предшественник (патч-слой u1–u10, закрыт): https://github.com/QuasarHeartofOmega/pz-zombolewd-unofficial-b42
 
-- Оригиналы как есть: [upstream-original](https://github.com/QuasarHeartofOmega/pz-lhsf/tree/upstream-original) (B41: [G-Vodan/LLZomboLewd](https://github.com/G-Vodan/LLZomboLewd), B42: [slava-1a 4.0.0](https://www.playground.ru/project_zomboid/file/project_zomboid_seks_s_zombi_i_nps_na_russkom_dlya_versii_b42-1793288))
-- Рабочая ветка (каркас архитектуры): [v0.1-alpha](https://github.com/QuasarHeartofOmega/pz-lhsf/tree/v0.1-alpha)
-- Закрытый патч-слой u1–u10: https://github.com/QuasarHeartofOmega/pz-zombolewd-unofficial-b42
+## Что есть в каркасе
 
-## Идентификаторы ассетов
+- `42/media/lua/{shared,server,client}/LHSF/` — модули с контрактами: серверный Registry (единственный владелец сцен), протокол v1 + хендшейк, чистые гейты, серверно-безопасные опции, клиентские зеркала и Credits-панель. Геймплея нет.
+- `docs/` — [ARCHITECTURE](docs/ARCHITECTURE.md) (9 обязательных правил), [PROTOCOL](docs/PROTOCOL.md), [SLICES](docs/SLICES.md), [TESTING](docs/TESTING.md), [CREDITS_POLICY](docs/CREDITS_POLICY.md).
+- `tests/` — поведенческие тесты на стаб-движке (создание сцены, переходы состояний, отказ по дистанции, идемпотентность закрытия, отклонение чужого финала). Наличие строки в файле не доказывает работоспособность.
+- `tools/` — манифест ассетов и CI-guards; `.github/workflows/ci.yml` — luac5.1 + тесты + verify_assets + guards.
 
-Не переименовываются: `m_Name`/`m_StringValue` в AnimSets, `m_AnimName`, id анимаций и строки `perform`, `pack=ZomboLewdTiles`, GUID в `fileGuidTable.xml`, неймспейс `zombolewd:*`, пути текстур, имена предметов/трейтов и звуков. Это совместимость с ассетами и сейвами, не претензия на авторство (см. NOTICE.md).
+## Дорожная карта
+
+S0 каркас+тесты (готово) → S1 игрок–игрок → S2 зомби → S3 одежда/внешность/персистентность → S4 перки/статы → S5 A-Life. Некро — последним или никогда. Шлюз каждого среза: живой прогон 2 клиента + dedicated.
+
+## Статус ассетов
+
+B42-ассеты не импортированы: [42/ASSETS_MISSING.md](42/ASSETS_MISSING.md). B41-ассеты справочно в `legacy-b41/` (не в `42/media`). Манифест: [ASSET_MANIFEST.md](ASSET_MANIFEST.md). Идентификаторы ассетов (`m_Name`/`m_AnimName`/`perform`/`pack`/GUID/`zombolewd:*`) не переименовываются.
+
+## Запуск проверок
+
+```sh
+find 42/media -name '*.lua' -print0 | xargs -0 -n1 luac5.1 -p
+for t in tests/test_*.lua; do lua5.1 "$t"; done
+python3 tools/verify_assets.py
+python3 tools/ci_guards.py
+```

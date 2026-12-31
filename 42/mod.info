@@ -1,10 +1,10 @@
 name=[B42] Let's have some fun
 id=LHSF
 author=QuasarHeartofOmega (LHSF logic). Original mod & assets: G-Vodan/LLZomboLewd — see Credits.txt
-description=Let's have some fun (LHSF) for Build 42. v0.0-alpha: ASSETS ONLY, no gameplay logic. Based on ZomboLewd by the LoversLab community; B42 RU port by slava-1a. Models: Flipdark95, Herr Jordel. Textures: Stan. SFX: Bullfye. Programmers: Jaivodents, Lizzy the LizardQueen, QueuedResonance. Full credits: Credits.txt / CREDITS.md. 18+
+description=Let's have some fun (LHSF) for Build 42. v0.1-alpha: ARCHITECTURE SKELETON, no gameplay yet. Based on ZomboLewd by the LoversLab community; B42 RU port by slava-1a. Models: Flipdark95, Herr Jordel. Textures: Stan. SFX: Bullfye. Programmers: Jaivodents, Lizzy the LizardQueen, QueuedResonance. Full credits: Credits.txt / CREDITS.md. 18+
 url=https://github.com/QuasarHeartofOmega/pz-lhsf
 poster=poster.png
 icon=poster.png
-modversion=0.0.0-alpha
+modversion=0.1.0-alpha
 pack=ZomboLewdTiles
 versionMin=42.23.0
