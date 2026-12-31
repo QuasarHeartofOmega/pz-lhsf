@@ -12,8 +12,9 @@
 
 ## Что в ветке
 
-- `42/` — корень мода (`mod.info`, `Credits.txt`, `poster.png`). **B42-ассеты не импортированы**: [42/ASSETS_MISSING.md](42/ASSETS_MISSING.md). B41-ассеты вместо B42 не подставляются.
-- `legacy-b41/` — ассеты B41 (AnimSets, anims_X, scripts, sound, texturepacks, ui) справочно, вне paths мода. Без Lua-логики.
+- `42/` — корень мода: `mod.info` (id=LHSF, pack=ZomboLewdTiles, versionMin=42.23.0), `Credits.txt`, `poster.png` (из B42-оригинала).
+- `42/media/` — **ассеты B42 4.0.0 (slava-1a), импортированы 2026-12-31** с сохранением путей и имён: AnimSets, anims_X, models_X, clothing, scripts, sound, texturepacks, textures (включая Body/), ui, `fileGuidTable.xml` (байт-в-байт, с BOM), `registries.lua` (единственный разрешённый .lua; глобал `ZombolewdRegistries` и неймспейс `zombolewd:*` не менялись).
+- Вся Lua-логика оригинала вырезана; `AnimationConfigs` сохранены как справочник в [docs/reference/animation-configs-b42/](docs/reference/animation-configs-b42/).
 - `ASSET_MANIFEST.md` + `tools/asset_manifest.json` — путь, размер, sha256, источник, категория каждого ассета.
 - `tools/gen_manifest.py` — генератор; `tools/verify_assets.py` — проверка (exit 1 при расхождении).
 - `.github/workflows/assets.yml` — CI: verify_assets + guards (никакой Lua-логики в `42/media/lua`; sha256 `fileGuidTable.xml`; неизменность `m_Name`/`m_AnimName` в AnimSets).
@@ -26,4 +27,4 @@
 
 ## Идентификаторы ассетов
 
-Не переименовываются: `m_Name`/`m_StringValue` в AnimSets, `m_AnimName`, id анимаций и строки `perform`, `pack=ZomboLewdTiles`, GUID в `fileGuidTable.xml`, неймспейс `zombolewd:*`, пути текстур, имена предметов/трейтов и звуков. Это совместимость с ассетами и сейвами, не претензия на авторство (см. NOTICE.md).
+Не переименовываются: `m_Name`/`m_StringValue` в AnimSets (например `Consent_Missionary_F`), `m_AnimName` (например `Kate_Consent_Missionary_F`), id анимаций и строки `perform`, `pack=ZomboLewdTiles`, GUID в `fileGuidTable.xml`, неймспейс `zombolewd:*`, пути текстур, имена предметов/трейтов и звуков. Это совместимость с ассетами и сейвами, не претензия на авторство (см. NOTICE.md).

@@ -27,6 +27,7 @@ ALLOWED_LUA = {"42/media/registries.lua"}
 CATEGORY_RULES = (
     ("AnimSets", "animset"),
     ("anims_X", "anim"),
+    ("models_X", "model"),
     ("models", "model"),
     ("sound", "sound"),
     ("texturepacks", "texturepack"),
