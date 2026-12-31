@@ -35,4 +35,17 @@ H.check(not pcall(Ids.actorHandle, "bandit", 1), "actorHandle rejects unknown ki
 H.check(not pcall(Ids.actorHandle, "player", -1), "actorHandle rejects negative server id")
 H.check(not pcall(Ids.actorHandle, "player", 1.5), "actorHandle rejects fractional server id")
 
+-- registries.lua (original B42 asset) loads on the stub engine; the alias and
+-- the zombolewd:* namespace must survive untouched (save compatibility).
+H.check(LHSF.Traits ~= nil, "registries imported: Traits alias is live")
+H.check(LHSF.Traits == ZombolewdRegistries, "Traits is an alias of ZombolewdRegistries")
+H.eq(LHSF.Traits.Sexaddict.id, "zombolewd:Sexaddict", "trait namespace preserved: Sexaddict")
+H.eq(LHSF.Traits.PenisLoc.id, "zombolewd:PenisLoc", "body location namespace preserved")
+H.eq(LHSF.Traits.item_penis.id, "zombolewd:penis", "item tag namespace preserved")
+local allNs = true
+for _, id in ipairs(Stub.registered.traits) do
+    if not id:match("^zombolewd:") then allNs = false end
+end
+H.check(allNs and #Stub.registered.traits == 7, "all 7 registered traits keep zombolewd:* namespace")
+
 H.finish()

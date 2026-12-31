@@ -21,8 +21,8 @@
 ## Что есть в каркасе
 
 - `42/media/lua/{shared,server,client}/LHSF/` — модули с контрактами: серверный Registry (единственный владелец сцен), протокол v1 + хендшейк, чистые гейты, серверно-безопасные опции, клиентские зеркала и Credits-панель. Геймплея нет.
-- `docs/` — [ARCHITECTURE](docs/ARCHITECTURE.md) (9 обязательных правил), [PROTOCOL](docs/PROTOCOL.md), [SLICES](docs/SLICES.md), [TESTING](docs/TESTING.md), [CREDITS_POLICY](docs/CREDITS_POLICY.md).
-- `tests/` — поведенческие тесты на стаб-движке (создание сцены, переходы состояний, отказ по дистанции, идемпотентность закрытия, отклонение чужого финала). Наличие строки в файле не доказывает работоспособность.
+- `docs/` — [ARCHITECTURE](docs/ARCHITECTURE.md) (9 обязательных правил), [PROTOCOL](docs/PROTOCOL.md), [SLICES](docs/SLICES.md), [TESTING](docs/TESTING.md), [CREDITS_POLICY](docs/CREDITS_POLICY.md); справочник [AnimationConfigs B42](docs/reference/animation-configs-b42/).
+- `tests/` — поведенческие тесты на стаб-движке (создание сцены, переходы состояний, отказ по дистанции, идемпотентность закрытия, отклонение чужого финала, неймспейс `zombolewd:*`). Наличие строки в файле не доказывает работоспособность.
 - `tools/` — манифест ассетов и CI-guards; `.github/workflows/ci.yml` — luac5.1 + тесты + verify_assets + guards.
 
 ## Дорожная карта
@@ -31,7 +31,7 @@ S0 каркас+тесты (готово) → S1 игрок–игрок → S2 
 
 ## Статус ассетов
 
-B42-ассеты не импортированы: [42/ASSETS_MISSING.md](42/ASSETS_MISSING.md). B41-ассеты справочно в `legacy-b41/` (не в `42/media`). Манифест: [ASSET_MANIFEST.md](ASSET_MANIFEST.md). Идентификаторы ассетов (`m_Name`/`m_AnimName`/`perform`/`pack`/GUID/`zombolewd:*`) не переименовываются.
+**B42-ассеты импортированы 2026-12-31** из архива ZomboLewd_b42 4.0.0 (slava-1a): `42/media/` — 217 ассетов с сохранением путей и имён, `fileGuidTable.xml` байт-в-байт (с BOM), `registries.lua` дословно (глобал `ZombolewdRegistries`, неймспейс `zombolewd:*` не менялся; алиас `shared/LHSF/Traits.lua` активен). Манифест: [ASSET_MANIFEST.md](ASSET_MANIFEST.md). Идентификаторы ассетов (`m_Name`/`m_AnimName`/`perform`/`pack`/GUID/`zombolewd:*`) не переименовываются.
 
 ## Запуск проверок
 

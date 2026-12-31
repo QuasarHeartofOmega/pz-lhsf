@@ -56,3 +56,25 @@ function IsoPlayer.getOnlineID() return -1 end
 
 IsoZombie = {}
 function IsoZombie.getOnlineID() return -1 end
+
+-- B42 registry APIs used by the original asset 42/media/registries.lua.
+-- The stub records registrations so tests can assert the zombolewd:* namespace.
+Stub.registered = { traits = {}, bodyLocations = {}, itemTags = {} }
+
+CharacterTrait = {}
+function CharacterTrait.register(id)
+    Stub.registered.traits[#Stub.registered.traits + 1] = id
+    return { id = id }
+end
+
+ItemBodyLocation = {}
+function ItemBodyLocation.register(id)
+    Stub.registered.bodyLocations[#Stub.registered.bodyLocations + 1] = id
+    return { id = id }
+end
+
+ItemTag = {}
+function ItemTag.register(id)
+    Stub.registered.itemTags[#Stub.registered.itemTags + 1] = id
+    return { id = id }
+end

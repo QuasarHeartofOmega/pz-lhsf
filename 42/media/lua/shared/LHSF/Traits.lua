@@ -2,7 +2,8 @@
 -- Alias ONLY. ZombolewdRegistries (42/media/registries.lua) and the zombolewd:*
 -- trait namespace are asset-level ids written into characters: renaming them
 -- loses traits on old saves. The namespace must NOT change.
--- Value is nil until the B42 registries.lua asset is imported (see ASSETS_MISSING.md).
+-- registries.lua is an original B42 asset kept byte-for-byte; it registers
+-- traits/body-locations/tags via B42 engine APIs at load time.
 LHSF = LHSF or {}
 
 local Traits = ZombolewdRegistries

@@ -4,14 +4,14 @@
 
 ## Инфраструктура
 
-- `tests/stub_engine.lua` — стаб PZ: `IsoPlayer`/`IsoZombie`/`getSquare`/`getOnlineID`/`isClient`/`isServer`/`getTimestampMs`/`sendClientCommand`/`sendServerCommand`/`Events`. Управляемые часы, логи команд, шина событий. `getOnlineID()` возвращает -1 (воспроизводит B42 coop «replacing dead player»).
+- `tests/stub_engine.lua` — стаб PZ: `IsoPlayer`/`IsoZombie`/`getSquare`/`getOnlineID`/`isClient`/`isServer`/`getTimestampMs`/`sendClientCommand`/`sendServerCommand`/`Events`, а также `CharacterTrait`/`ItemBodyLocation`/`ItemTag` (движковые API, которые вызывает оригинальный ассет `42/media/registries.lua`). Управляемые часы, логи команд, шина событий. `getOnlineID()` возвращает -1 (воспроизводит B42 coop «replacing dead player»).
 - `tests/harness.lua` — `H.check`/`H.eq`/`H.finish`; читает VERSION и сверяет `42/VERSION.txt` с `Version.lua`.
 
 ## Наборы
 
 | Файл | Проверяемое поведение |
 |---|---|
-| `test_ids.lua` | канонический ключ пары, чистота хендлов, независимость идентичности от `getOnlineID() == -1`, отказ на невалидных входах |
+| `test_ids.lua` | канонический ключ пары, чистота хендлов, независимость идентичности от `getOnlineID() == -1`, отказ на невалидных входах, алиас Traits и сохранность неймспейса `zombolewd:*` |
 | `test_gates.lua` | граница дистанции включительно, этажи, alive/consent (отсутствие = отказ), матрица canStart |
 | `test_registry.lua` | создание сцены через транспорт, переходы active→closed, отказ по дистанции/consent, идемпотентность создания и закрытия, **отклонение чужого финала**, TTL-tick, изоляция модуля ZomboLewd, отказ схемы до Registry |
 | `test_schema.lua` | валидные/невалидные сообщения, хендшейк, отказ при несовпадении протокола, блокировка отправок после отказа, зеркалирование scene.state |

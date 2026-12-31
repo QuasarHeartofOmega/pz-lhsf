@@ -23,6 +23,11 @@ function H.loadSkeleton()
     dofile("42/media/lua/shared/LHSF/Schema.lua")
     dofile("42/media/lua/shared/LHSF/Gates.lua")
     dofile("42/media/lua/shared/LHSF/Options.lua")
+    local rf = io.open("42/media/registries.lua", "r")
+    if rf then
+        rf:close()
+        dofile("42/media/registries.lua")
+    end
     dofile("42/media/lua/shared/LHSF/Traits.lua")
     LHSF.clock = getTimestampMs
 end
