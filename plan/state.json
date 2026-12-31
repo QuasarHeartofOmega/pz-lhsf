@@ -1,10 +1,10 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T16:12:30Z",
+  "updated_at": "2027-01-01T16:13:07Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
-    "P03": "pending",
+    "P03": "done",
     "P04": "pending",
     "P05": "pending",
     "P06": "pending",
@@ -387,5 +387,5 @@
   },
   "human_pending": [],
   "open_questions": [],
-  "notes": "P02 выполнен: contracts/ENGINE_API.md из SEED (дословно + оформление). Следующая единица P03 (ASSET_IDS.md)."
+  "notes": "P03 выполнен: contracts/ASSET_IDS.md из SEED (нельзя/можно менять, слияние fileguidtable, персистентность). Следующая единица P04 (lessons/PATCH_HISTORY.md)."
 }
