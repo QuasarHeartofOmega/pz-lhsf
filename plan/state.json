@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T16:21:35Z",
+  "updated_at": "2027-01-01T16:23:44Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -9,7 +9,7 @@
     "P05": "done",
     "P06": "done",
     "P07": "done",
-    "P08": "pending",
+    "P08": "done",
     "P09": "pending",
     "P10": "pending"
   },
@@ -387,5 +387,5 @@
   },
   "human_pending": [],
   "open_questions": [],
-  "notes": "P07 выполнен: PLAN.md (мастер-таблица S01–S23, шлюзы, константы), steps/PHASE0.md (S01–S02), steps/PHASE1.md (S03–S07) по шаблону ≤60 строк/шаг. Следующая единица P08 (PHASE2.md + PHASE3.md)."
+  "notes": "P08 выполнен: steps/PHASE2.md (S08–S11) и steps/PHASE3.md (S12–S16) по шаблону ≤60 строк/шаг, live-смоуки и откаты. Следующая единица P09 (PHASE4.md + PHASE5.md + PHASE6.md)."
 }
