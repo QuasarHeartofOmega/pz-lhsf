@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T16:23:44Z",
+  "updated_at": "2027-01-01T16:24:55Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -10,7 +10,7 @@
     "P06": "done",
     "P07": "done",
     "P08": "done",
-    "P09": "pending",
+    "P09": "done",
     "P10": "pending"
   },
   "steps": [
@@ -387,5 +387,5 @@
   },
   "human_pending": [],
   "open_questions": [],
-  "notes": "P08 выполнен: steps/PHASE2.md (S08–S11) и steps/PHASE3.md (S12–S16) по шаблону ≤60 строк/шаг, live-смоуки и откаты. Следующая единица P09 (PHASE4.md + PHASE5.md + PHASE6.md)."
+  "notes": "P09 выполнен: steps/PHASE4.md (S17–S18), PHASE5.md (S19–S21), PHASE6.md (S22–S23, live|skip, ADR при skip). Все 23 шага расписаны. Следующая единица P10 (валидация плана python3 + результат в PROGRESS.md)."
 }
