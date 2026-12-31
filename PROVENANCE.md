@@ -15,7 +15,10 @@
 - Версия: 4.0.0; id мода: `ZomboLewdFramework`; versionMin: `42.23.0`.
 - Источник: https://www.playground.ru/project_zomboid/file/project_zomboid_seks_s_zombi_i_nps_na_russkom_dlya_versii_b42-1793288
 - Основан на ZomboLewd (b41) и ZomboWin (b41).
-- Статус: **не импортирован** — архив не найден ни в одном из источников (см. `b42/ASSETS_MISSING.md`).
+- Статус: **импортирован 2026-12-31** из архива `b42/ZomboLewd_b42_4.0.0.zip`, загруженного владельцем репозитория в ветку upstream-original (коммит `eb28d7e`).
+- sha256 архива: `f922b754c15d7ef94de6263067becdcc6a5a11134d11451a91ff18e1f25f231c` (491 запись, CRC-проверка пройдена).
+- Раскладка импорта **без правок**: `b42/42/` (mod.info, Credits.txt, poster.png, media/ — 297 файлов), `b42/common/` (AnimLog.txt), `b42/media/` (legacy b41-раскладка внутри архива — 128 файлов). Байт-в-байт сверка: 429/429.
+- Особенности: `42/media/registries.lua` вызывает движковые API (`CharacterTrait.register`, `ItemBodyLocation.register`, `ItemTag.register`) и пишет неймспейс `zombolewd:*` в персонажа — файл сохранён дословно, переименования запрещены (потеря трейтов у старых сейвов). `42/media/fileGuidTable.xml` содержит BOM — сохранён байт-в-байт.
 
 ## Патч-слой u1–u10 (закрыт)
 

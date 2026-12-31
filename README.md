@@ -11,10 +11,10 @@
 Оригиналы апстрима **как есть, без правок**:
 
 - `b41/` — G-Vodan/LLZomboLewd @ `96976e9` (2022-02-22): README.md, ZomboLewd.svg, ZomboLewd/, WMakeUp/, ZomboLewdDefeat/, _Mod_Template_For_ZomboLewd/.
-- `b42/` — ZomboLewd_b42 4.0.0 (slava-1a). **Статус: не импортирован**, см. [b42/ASSETS_MISSING.md](b42/ASSETS_MISSING.md).
+- `b42/` — ZomboLewd_b42 4.0.0 (slava-1a), **импортирован 2026-12-31** из архива `b42/ZomboLewd_b42_4.0.0.zip` без правок: `b42/42/` (mod.info, media/), `b42/common/`, `b42/media/` (legacy-раскладка архива).
 - [PROVENANCE.md](PROVENANCE.md) — происхождение, коммиты, лицензии (их нет).
 
-Тег: `upstream-b41-2022-02-22`. Тег `upstream-b42-4.0.0` появится после импорта B42-архива.
+Теги: `upstream-b41-2022-02-22`, `upstream-b42-4.0.0`.
 
 ## Другие ветки
 
