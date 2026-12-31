@@ -1,0 +1,24 @@
+SPECIAL THANKS TO:
+
+Programmers
+- Jaivodents
+- Lizzy the LizardQueen
+- QueuedResonance
+
+Models
+- Flipdark95
+- Herr Jordel
+
+Textures
+- Stan
+
+SFX
+- Bullfye
+
+Translations
+- Jaivodents
+- AsmodeusBarro
+
+LHSF logic rewrite: QuasarHeartofOmega
+Original B41: https://github.com/G-Vodan/LLZomboLewd
+B42 port (RU): https://www.playground.ru/project_zomboid/file/project_zomboid_seks_s_zombi_i_nps_na_russkom_dlya_versii_b42-1793288

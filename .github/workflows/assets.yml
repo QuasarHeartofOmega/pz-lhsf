@@ -1,0 +1,37 @@
+name: assets
+
+on:
+  push:
+    branches: [v0.0-alpha]
+  pull_request:
+    branches: [v0.0-alpha]
+
+jobs:
+  verify-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: verify_assets.py (paths, sizes, sha256, sources)
+        run: python3 tools/verify_assets.py
+
+      - name: guard — no .lua in 42/media/lua (registries.lua lives at 42/media/registries.lua)
+        run: |
+          if [ -d 42/media/lua ]; then
+            found=$(find 42/media/lua -type f -name '*.lua' | sort)
+            if [ -n "$found" ]; then
+              echo "FORBIDDEN Lua logic in assets-only branch:"
+              echo "$found"
+              exit 1
+            fi
+          fi
+          echo "OK: 42/media/lua is clean"
+
+      - name: guard — fileGuidTable.xml sha256 matches manifest (byte-for-byte)
+        run: python3 tools/verify_assets.py --only guidtable
+
+      - name: guard — AnimSets m_Name/m_StringValue/m_AnimName unchanged vs manifest
+        run: python3 tools/verify_assets.py --only animsets
