@@ -1,13 +1,13 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T16:18:40Z",
+  "updated_at": "2027-01-01T16:19:23Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
     "P03": "done",
     "P04": "done",
     "P05": "done",
-    "P06": "pending",
+    "P06": "done",
     "P07": "pending",
     "P08": "pending",
     "P09": "pending",
@@ -387,5 +387,5 @@
   },
   "human_pending": [],
   "open_questions": [],
-  "notes": "P05 выполнен: contracts/SCENE_MODEL.md + contracts/PROTOCOL.md из SEED (сущность/машина состояний/инварианты; модуль LHSF, хендшейк, 9 сообщений, валидатор). Следующая единица P06 (ALIFE_API.md, единственная с чтением источника по VERIFY)."
+  "notes": "P06 выполнен: contracts/ALIFE_API.md — все 11 символов верифицированы точечным grep по zip u10 (UNVERIFIED нет), таблица сигнатура/файл:строка/сторона/деградация. Следующая единица P07 (PLAN.md + PHASE0.md + PHASE1.md)."
 }
