@@ -1,12 +1,12 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T16:17:23Z",
+  "updated_at": "2027-01-01T16:18:40Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
     "P03": "done",
     "P04": "done",
-    "P05": "pending",
+    "P05": "done",
     "P06": "pending",
     "P07": "pending",
     "P08": "pending",
@@ -387,5 +387,5 @@
   },
   "human_pending": [],
   "open_questions": [],
-  "notes": "P04 выполнен: lessons/PATCH_HISTORY.md из SEED (10 уроков → правила → проверки, антипаттерны). Следующая единица P05 (SCENE_MODEL.md + PROTOCOL.md)."
+  "notes": "P05 выполнен: contracts/SCENE_MODEL.md + contracts/PROTOCOL.md из SEED (сущность/машина состояний/инварианты; модуль LHSF, хендшейк, 9 сообщений, валидатор). Следующая единица P06 (ALIFE_API.md, единственная с чтением источника по VERIFY)."
 }
