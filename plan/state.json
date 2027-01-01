@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T13:02:55Z",
+  "updated_at": "2027-01-01T13:09:12Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -43,14 +43,15 @@
         "S01"
       ],
       "gate": "unit",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "gates": [
         "R1",
         "R5",
         "R6"
       ],
-      "notes": ""
+      "notes": "",
+      "attempts": 1
     },
     {
       "id": "S03",
@@ -388,8 +389,8 @@
     }
   ],
   "lock": {
-    "owner": null,
-    "acquired_at": null,
+    "owner": "qwen-shift",
+    "acquired_at": "2027-01-01T13:09:12Z",
     "ttl_minutes": 90
   },
   "human_pending": [],
