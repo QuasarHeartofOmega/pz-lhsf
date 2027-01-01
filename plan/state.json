@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T14:01:02Z",
+  "updated_at": "2027-01-01T14:24:41Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -11,7 +11,8 @@
     "P07": "done",
     "P08": "done",
     "P09": "done",
-    "P10": "done"
+    "P10": "done",
+    "P12": "done"
   },
   "steps": [
     {

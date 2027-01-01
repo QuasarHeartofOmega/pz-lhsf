@@ -18,7 +18,7 @@ PROTOCOL §1–§4; SCENE_MODEL §1; ENGINE_API §2,§4,§8; ASSET_IDS §1–§2
 - Gates: approach Euclid ≤1.5 same-z; interact Chebyshev ≤3 same-z; broad Manhattan ≤12 z-agnostic; isBusy через hasActionType; подход проверяется после walkAdj. Единственное определение (R5).
 - Options: сервер хранит собственные дефолты и НЕ читает PZAPI.ModOptions (R6); клиент читает и передаёт в Hello (валидируется Schema).
 ### 5 ЗАПРЕТЫ
-R5, R6, R7; `x or default` при возможном 0/"".
+R5, R6, R7; `x or default` при возможном 0/"". R13 (вызовы движка — только по B42_API.md).
 ### 6 ТЕСТЫ + КРИТЕРИИ ПРИЁМКИ
 S02-тесты T.gates/T.options/T.lua_truthy/T.validator зелёные; (a) константы гейтов ровно 1.5/3/12 в одном файле; (b) серверный Options.get работает при ModOptions=null; (c) validate отклоняет каждое поле неверного типа.
 ### 7 ЖИВОЙ СМОУК + ОТКАТ
@@ -78,7 +78,7 @@ SCENE_MODEL §2,§4; PROTOCOL §3 (Mirror); ENGINE_API §5; PATCH_HISTORY уро
 - Никаких per-frame записей координат (R4): позиции из origin/slots сервера; счётчик записей в стабе == 0 вне staging.
 - Анимация: удержание через lease-обновление каждый тик (сброс движка ~35 мс / 2 тика стаба).
 ### 5 ЗАПРЕТЫ
-R2, R4; ISTimedActionQueue.clear без необходимости (ENGINE_API §5).
+R2, R4; ISTimedActionQueue.clear без необходимости (ENGINE_API §5). R13 (вызовы движка — только по B42_API.md).
 ### 6 ТЕСТЫ + КРИТЕРИИ ПРИЁМКИ
 (a) Mirror чужой сцены не мутирует чужого актёра в стабе; (b) счётчик per-frame записей координат == 0; (c) анимация своего актёра жива >2 тиков при активном lease.
 ### 7 ЖИВОЙ СМОУК + ОТКАТ

@@ -31,8 +31,8 @@ for rel in required:
 state = json.loads(read("plan/state.json"))
 for key in ("plan_version", "unit_status", "steps", "lock", "human_pending", "open_questions"):
     ok(key in state, f"state.json: нет ключа {key}")
-units = [f"P{i:02d}" for i in range(1, 11)]
-ok(sorted(state["unit_status"]) == units, "state.json: unit_status != P01..P10")
+units = [f"P{i:02d}" for i in range(1, 11)] + ["P12"]
+ok(sorted(state["unit_status"]) == units, "state.json: unit_status != P01..P10,P12")
 STATUSES = {"pending", "in_progress", "awaiting_live_smoke", "done", "blocked", "skipped"}
 for u, s in state["unit_status"].items():
     ok(s in STATUSES, f"state.json: недопустимый статус {u}={s}")
@@ -43,7 +43,7 @@ ids = [s["id"] for s in steps]
 expected = [f"S{i:02d}" for i in range(1, 24)]
 ok(ids == expected, f"state.json: шаги != S01..S23 (получено {ids})")
 by_id = {s["id"]: s for s in steps}
-RULES = {f"R{i}" for i in range(1, 13)}
+RULES = {f"R{i}" for i in range(1, 14)}
 GATES = {"unit", "live", "both", "live|skip"}
 for s in steps:
     sid = s["id"]
@@ -56,7 +56,7 @@ for s in steps:
         ok(d in by_id, f"{sid}: зависимость {d} не существует")
         ok(d < sid, f"{sid}: зависимость {d} не раньше шага (цикл)")
 
-# 3. RULES.md: R1..R12
+# 3. RULES.md: R1..R13
 rules_md = read("plan/RULES.md")
 for r in sorted(RULES):
     ok(re.search(rf"\|\s*{r}\s*\|", rules_md), f"RULES.md: нет правила {r}")
