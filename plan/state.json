@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T14:46:53Z",
+  "updated_at": "2027-01-01T15:13:23Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -117,13 +117,14 @@
         "S04"
       ],
       "gate": "unit",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "gates": [
         "R2",
         "R3"
       ],
-      "notes": "Модуль LHSF, версионный хендшейк, валидатор типов"
+      "notes": "Модуль LHSF, версионный хендшейк, валидатор типов",
+      "attempts": 1
     },
     {
       "id": "S06",
@@ -411,8 +412,8 @@
     }
   ],
   "lock": {
-    "owner": null,
-    "acquired_at": null,
+    "owner": "QuasarHeartofOmega",
+    "acquired_at": "2027-01-01T15:13:23Z",
     "ttl_minutes": 90
   },
   "human_pending": [],
