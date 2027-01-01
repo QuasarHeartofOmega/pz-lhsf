@@ -153,7 +153,9 @@ T.scene_machine = { pending = "S04" }
 T.idempotent_close = { pending = "S04" }
 T.finish_by_handle = { pending = "S04" }
 T.slot_of = { pending = "S04" }
-T.handshake = { pending = "S05" }
+T.handshake = function()
+    assert(runFile("tests/test_net.lua"), "tests/test_net.lua (handshake/validator) must pass")
+end
 T.validator = { pending = "S03" }
 T.gates = { pending = "S03" }
 
@@ -163,7 +165,7 @@ local phase1 = {
     { step = "S04", label = "server Registry (scene machine, idempotent close, finish by handle, slots)",
       files = { "tests/test_registry.lua" } },
     { step = "S05", label = "Commands+Net+handshake",
-      files = { "tests/test_schema.lua" } },
+      files = { "tests/test_net.lua" } },
     { step = "S06", label = "Renderer",
       files = { "tests/test_schema.lua" } },
     { step = "S07", label = "log limiter",
@@ -183,6 +185,11 @@ for _, g in ipairs(phase1) do
         pendingSteps[#pendingSteps + 1] = g.step
         print("pending - " .. g.step .. " " .. g.label .. " (status=" .. tostring(st) .. ")")
     end
+end
+
+-- S05 closed the pending handshake anchor: run it once the step is done.
+if stepStatus["S05"] == "done" or stepStatus["S05"] == "skipped" then
+    check("S05:handshake", T.handshake)
 end
 
 print(string.format("test_contracts: %d passed, %d failed, %d pending [%s]",

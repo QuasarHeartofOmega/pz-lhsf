@@ -15,7 +15,7 @@ P06 ALIFE_API (verify) · P07 PLAN+PHASE0+1 · P08 PHASE2+3 · P09 PHASE4+5+6 ·
 | S02 | Контрактные тесты инвариантов | 0 | S01 | unit | R1,R5,R6 | done |
 | S03 | shared Version/Ids/Schema/Gates/Options | 1 | S02 | unit | R5,R6,R7 | done |
 | S04 | server Registry | 1 | S03 | unit | R3,R8 | done |
-| S05 | Commands+Net+хендшейк | 1 | S03,S04 | unit | R2,R3 | pending |
+| S05 | Commands+Net+хендшейк | 1 | S03,S04 | unit | R2,R3 | done |
 | S06 | Renderer | 1 | S05 | unit | R2,R4 | pending |
 | S07 | Лог [LHSF] с лимитером | 1 | S03 | unit | R1 | pending |
 | S08 | UI+переводы | 2 | S06,S07 | live | R2,R7 | pending |

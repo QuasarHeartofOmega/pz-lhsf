@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T15:13:23Z",
+  "updated_at": "2027-01-01T15:21:25Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -117,14 +117,20 @@
         "S04"
       ],
       "gate": "unit",
-      "status": "in_progress",
+      "status": "done",
       "commit": null,
       "gates": [
         "R2",
         "R3"
       ],
-      "notes": "Модуль LHSF, версионный хендшейк, валидатор типов",
-      "attempts": 1
+      "notes": "Общее ядро shared/LHSF/Commands.lua (lesson u9): C.handle — 9 канонических сообщений PROTOCOL §3 (hello/propose/consent/ready/go/finish/abort/decline/mirror), чистая логика возвращает ответы, транспорт шлёт; C.legacyHandle — legacy-фасад (hello/scene.request/scene.close/scene.finish) сохранён для test_registry. Транспорт отдельно: server/Net.lua ServerNet.dispatch (единый OnClientCommand: validate→ядро→ответы), send/onHello/handshake/mirror; client/Net.lua Net.send/onHello/handshake/localHandle. Hello-хендшейк: несовпадение PROTOCOL_VERSION→Decline(version_mismatch), клиент refused блокирует дальнейшие send. Клиентские id/координаты не принимаются на веру (R3/PROTOCOL §4): propose forged target→unknown target, forged coords→unknown field, origin из серверных snapshotOf. SP/coop-host (isServer and isClient)→прямой Commands.handle без клиентских команд (ENGINE_API §1). Mirror: клиент пишет только своему актёру через Renderer.isOwnActor (R2). server/Commands.lua — тонкий entry (load core+Net, регистрация dispatch). test_net.lua 48 проверок (a/b/c/d + каноническая машина + abort идемпотент + SP + Mirror); test_contracts T.handshake снят с pending, S05-группа→test_net.lua. test_registry 85 / test_schema 28 зелёные (legacy сохранён). assets=unavailable: 214 missing из-за sparse без ассетов; ci_guards OK, validate_plan 758 checks OK.",
+      "attempts": 1,
+      "gate_results": {
+        "syntax": "pass",
+        "unit": "pass",
+        "assets": "unavailable",
+        "live_smoke": "not_required"
+      }
     },
     {
       "id": "S06",
@@ -412,8 +418,8 @@
     }
   ],
   "lock": {
-    "owner": "QuasarHeartofOmega",
-    "acquired_at": "2027-01-01T15:13:23Z",
+    "owner": null,
+    "acquired_at": null,
     "ttl_minutes": 90
   },
   "human_pending": [],
