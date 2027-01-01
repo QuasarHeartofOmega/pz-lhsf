@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T13:09:12Z",
+  "updated_at": "2027-01-01T13:10:06Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -43,15 +43,21 @@
         "S01"
       ],
       "gate": "unit",
-      "status": "in_progress",
+      "status": "done",
       "commit": null,
       "gates": [
         "R1",
         "R5",
         "R6"
       ],
-      "notes": "",
-      "attempts": 1
+      "notes": "test_contracts.lua: 8 стаб-инвариантов исполняются сейчас + S01 suite; модульные тесты PHASE1 (S03–S07) помечены pending и авто-запускаются по статусу из state.json. pending-список = S03,S04,S05,S06,S07. Покрытие 9 сообщений PROTOCOL валидатором и slotOf проверяются на S03/S04 (test_schema/test_registry). assets=unavailable: 214 missing asset из-за sparse-клона без ассетов.",
+      "attempts": 1,
+      "gate_results": {
+        "syntax": "pass",
+        "unit": "pass",
+        "assets": "unavailable",
+        "live_smoke": "not_required"
+      }
     },
     {
       "id": "S03",
@@ -389,8 +395,8 @@
     }
   ],
   "lock": {
-    "owner": "qwen-shift",
-    "acquired_at": "2027-01-01T13:09:12Z",
+    "owner": null,
+    "acquired_at": null,
     "ttl_minutes": 90
   },
   "human_pending": [],

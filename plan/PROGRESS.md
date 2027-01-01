@@ -13,3 +13,4 @@
 | 2027-01-01 | P09 | steps/PHASE4.md (S17 перки/статы/опции, S18 СМОУК#3) + PHASE5.md (S19 адаптер A-Life, S20 CompanionDogs/GUID, S21 СМОУК#4) + PHASE6.md (S22 некро/ADR, S23 соло) |
 | 2027-01-01 | P10 | валидация tools/validate_plan.py: VALIDATION OK, checks=736 errors=0; план построения завершён (P01–P10 done) |
 | 2027-01-01 | S01 | stub_engine.lua расширен на месте (Stub.new/tick/kill/reconnect/setServerMode; 3 состояния; хендл≠onlineId; анимация сброс через 2 тика; ModOptions-ловушка; счётчики координат/сканов); tests/test_stub.lua — 10 сценариев; syntax/unit pass, assets unavailable (sparse без ассетов) |
+| 2027-01-01 | S02 | tests/test_contracts.lua: 8 стаб-инвариантов (ENGINE §2/§4/§8, ASSET_IDS §1/§2, уроки 2/3/7) + S01 suite; модульные тесты PHASE1 pending по state.json (список S03–S07); 9 pass/0 fail/5 pending; syntax/unit pass, assets unavailable (sparse без ассетов) |
