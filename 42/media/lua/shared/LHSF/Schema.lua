@@ -11,6 +11,23 @@ local SCHEMA = {
     ["scene.state"]   = { sceneKey = "string", state = "string", actors = "table", ttlMs = "number" },
     ["scene.close"]   = { sceneKey = "string" },
     ["scene.finish"]  = { sceneKey = "string" },
+    -- Canonical PROTOCOL §3 messages (9 total: hello + the eight below). The legacy
+    -- wire types above are retained for the current Registry/Net transport; S04/S05
+    -- consolidate transport onto these canonical names. Field types follow the
+    -- PROTOCOL roles and the SCENE_MODEL §1 entity {key, participants, state, ...}.
+    propose         = { target = "string" },
+    consent         = { sceneKey = "string", accept = "boolean" },
+    ready           = { sceneKey = "string" },
+    go              = { sceneKey = "string" },
+    finish          = { sceneKey = "string" },
+    abort           = { sceneKey = "string" },
+    decline         = { reason = "string" },
+    mirror          = { sceneKey = "string", state = "string", actors = "table", ttlMs = "number" },
+}
+
+-- The nine canonical PROTOCOL §3 message names, in contract order.
+LHSF.Schema.PROTOCOL_MESSAGES = {
+    "hello", "propose", "consent", "ready", "go", "finish", "abort", "decline", "mirror",
 }
 
 LHSF.Schema.TYPES = SCHEMA

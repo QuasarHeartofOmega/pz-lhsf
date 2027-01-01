@@ -4,6 +4,11 @@
 LHSF = LHSF or {}
 LHSF.Ids = {}
 
+-- Immutable asset identifiers (R7): the zombolewd:* namespace is written into
+-- characters/saves and must never be renamed. Network module is LHSF (ASSET_IDS §2).
+LHSF.Ids.NET_MODULE = "LHSF"
+LHSF.Ids.ASSET_NAMESPACE = "zombolewd"
+
 local HANDLE_PATTERN = "^[a-z]+:%d+$"
 
 local function assertHandle(h)

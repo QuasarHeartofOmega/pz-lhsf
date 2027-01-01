@@ -4,7 +4,9 @@ LHSF = LHSF or {}
 
 LHSF.Version = {
     VERSION = "0.1.0-alpha",
-    PROTOCOL = 1,
+    PROTOCOL_VERSION = 1,
+    PROTOCOL = 1, -- legacy alias of PROTOCOL_VERSION; transport still reads PROTOCOL
+    ALIFE_EXPECTED = "1.5.6",
     NET_MODULE = "LHSF",
 }
 
