@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T12:58:45Z",
+  "updated_at": "2027-01-01T13:02:47Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -20,14 +20,20 @@
       "phase": 0,
       "depends_on": [],
       "gate": "unit",
-      "status": "in_progress",
+      "status": "done",
       "commit": null,
       "gates": [
         "R1",
         "R3"
       ],
-      "notes": "Сценарии: onlineId=-1 после смерти; смена onlineId; сброс анимации через N тиков; сервер без ModOptions",
-      "attempts": 1
+      "notes": "Стаб уже существовал (минимальный, фаза планирования) — расширен на месте, legacy-API сохранён; добавлены якоря Stub.new/tick/kill/reconnect/setServerMode. verify_assets: 214 missing asset из-за sparse-клона без ассетов, манифестных ошибок нет → assets=unavailable.",
+      "attempts": 1,
+      "gate_results": {
+        "syntax": "pass",
+        "unit": "pass",
+        "assets": "unavailable",
+        "live_smoke": "not_required"
+      }
     },
     {
       "id": "S02",
@@ -382,8 +388,8 @@
     }
   ],
   "lock": {
-    "owner": "qwen-shift",
-    "acquired_at": "2027-01-01T12:58:45Z",
+    "owner": null,
+    "acquired_at": null,
     "ttl_minutes": 90
   },
   "human_pending": [],

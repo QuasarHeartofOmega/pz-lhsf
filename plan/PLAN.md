@@ -11,7 +11,7 @@ P06 ALIFE_API (verify) · P07 PLAN+PHASE0+1 · P08 PHASE2+3 · P09 PHASE4+5+6 ·
 ## Мастер-таблица шагов
 | id | Название | Фаза | Зависит от | Гейт | Правила | Статус |
 |----|----------|------|------------|------|---------|--------|
-| S01 | Стаб-движок tests/stub_engine.lua | 0 | — | unit | R1,R3 | pending |
+| S01 | Стаб-движок tests/stub_engine.lua | 0 | — | unit | R1,R3 | done |
 | S02 | Контрактные тесты инвариантов | 0 | S01 | unit | R1,R5,R6 | pending |
 | S03 | shared Version/Ids/Schema/Gates/Options | 1 | S02 | unit | R5,R6,R7 | pending |
 | S04 | server Registry | 1 | S03 | unit | R3,R8 | pending |
