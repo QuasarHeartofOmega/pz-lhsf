@@ -1,4 +1,4 @@
-# CONTRACT: B42_API — заземлённая поверхность движка (P12)
+# CONTRACT: B42_API — заземлённая поверхность движка (P12; классы доказательств P13)
 
 Источник истины по сигнатурам для шагов S03–S17. Правило R13: любой вызов движка
 обязан опираться на запись ниже (файл:строка). Нет записи → UNVERIFIED + вопрос
@@ -11,11 +11,28 @@
 - **Вторичный (кросс-чек):** Lua порта B42 **4.0.0** — `b42/42/media/lua` той же ветки.
   Помечается «порт, не TIS». В порте ровно те баги, от которых уходим: источники
   использованы ТОЛЬКО как свидетельство существования/сигнатуры, НЕ как образец логики.
-- Метод: `grep -rn "<символ>" /tmp/vanilla | head -8`, затем кросс-чек по порту.
-  Сигнатура снимается с определения (Lua) или с места вызова (Java-экспорт).
+- **Регистры порта:** `b42/42/media/registries.lua` ветки `upstream-original`
+  (вне `media/lua`), 16 строк — `/tmp/registries.lua`.
+- **Третичный (патч u10):** `pz-zombolewd-unofficial-b42`, ветка `u10`, `42/media/lua` —
+  4 файла в `/tmp/patch`: ZomboLewdContextMenu.lua, ZLMultiplayer.lua,
+  ApplyBasicTraits.lua, ZomboLewdAnimationHandler.lua.
+- **Рантайм:** живой лог coop-консоли 42.23 (цитата в §6).
+- Метод: `grep -rn "<символ>" /tmp/vanilla | head -8`, затем кросс-чек по порту и
+  патчу u10. Сигнатура снимается с МЕСТА ВЫЗОВА: Java-методы в Lua не определяются,
+  доказательство = call-site, не определение (Lua-определения — только для Lua-функций).
 - Сторона: `shared` = обе стороны; `client`/`server` = где засвидетельствовано.
   Java-экспортированные методы актёра вызываются на обеих сторонах, но источник
   указывает сторону наблюдения.
+
+## Легенда классов доказательств (P13)
+- **T1** — vanilla call-site (TIS 42.23, `/tmp/vanilla`).
+- **T2** — порт call-site (B42 4.0.0, `b42/42/media/lua`, «порт, не TIS»).
+- **T3** — патч-u10 call-site (`pz-zombolewd-unofficial-b42`, ветка `u10`).
+- **T4** — живой лог (рантайм, coop-консоль 42.23).
+- **UNVERIFIED** — не найдено НИ в одном источнике; сигнатуру не выдумывать, вопрос человеку.
+- Примечание: Java-методы в Lua не определяются; доказательство = место вызова, не определение.
+- Соответствие строк ниже: префикс `vanilla:` = T1; `b42:` + «порт, не TIS» = T2;
+  строки P13 несут явный класс.
 
 ## 1. Актёр: геометрия, идентичность, состояние
 | Символ | Сигнатура вызова | Источник | Сторона |
@@ -80,20 +97,33 @@
 | Events.OnClientCommand | сервер принимает клиентскую команду | vanilla:shared/Logs/ISLogSystem.lua:94 | server |
 | Events.OnServerCommand | клиент принимает серверную команду | vanilla:shared/Util/LuaNet.lua:263 | client |
 | Events.OnPlayerDeath | `Events.OnPlayerDeath.Add(fn)` | vanilla:shared/Logs/ISPerkLog.lua:115 | shared |
+| Events.OnPlayerUpdate | `Events.OnPlayerUpdate.Add(fn)` | vanilla:client/DebugUIs/Scenarios/FenrisScenario.lua:500 — **T1**; патч-u10:client/ZomboLewd/ZLMultiplayer.lua:337 `Events.OnPlayerUpdate.Add(onUpdate)`, client/ZomboLewd/Animation/Effects/ApplyBasicTraits.lua:319 — **T3** | client |
 | Events.EveryOneMinute | `Events.EveryOneMinute.Add(fn)` | vanilla:shared/Logs/ISPerkLog.lua:118 | shared |
 | Events.OnTick | `Events.OnTick.Add(fn)` | vanilla:server/HealthSystem/HealthUpdate.lua:45 (закомментирован, но символ существует) | server |
 
-## 6. UNVERIFIED — нет ни в vanilla, ни в порте (сигнатуру НЕ выдумывать)
-| Символ | Статус | Что есть вместо |
-|--------|--------|-----------------|
-| IsoDirections.dx / IsoDirections.dy | **UNVERIFIED** | vanilla использует константы `IsoDirections.NE/SE/SW/...` (shared/Definitions/animal/ButcheringUtil.lua:576) и `getDir()/setDir()`. Полей/методов `.dx/.dy` нет. Вопрос человеку: как получать компоненты направления в B42. |
-| CharacterTrait.register | **UNVERIFIED** | vanilla: константы `CharacterTrait.<CONST>` + `actor:hasTrait(...)` (shared/Items/SpawnItems.lua:184). Lua-регистрации трейта нет (определения — скрипты/Java). Вопрос человеку. |
-| ItemTag.register | **UNVERIFIED** | vanilla: константы `ItemTag.<CONST>` + `hasEquippedTag/hasWornTag/getFirstTagRecurse` (shared/TimedActions/ISReloadWeaponAction.lua:88). Lua-регистрации тега нет. Вопрос человеку. |
-| Events.OnPlayerUpdate | **UNVERIFIED** | не найден в vanilla/порте. Подтверждённые события — §5. |
+## 6. Регистры и направления — снятые UNVERIFIED (P13)
+| Символ | Сигнатура вызова | Источник | Класс |
+|--------|------------------|----------|-------|
+| CharacterTrait.register | `CharacterTrait.register(id) → trait` (возврат используется) | порт:b42/42/media/registries.lua:4–10 (7 трейтов; :10 `Succuby = CharacterTrait.register("zombolewd:Succuby")`); живой лог coop-консоли: «[Zombolewd] /pStartGear/ZombolewdRegistries.Succuby: zombolewd:succuby» — возврат register отработал на 42.23 | T2+T4 |
+| ItemBodyLocation.register | `ItemBodyLocation.register(id) → bodyLocation` | порт:b42/42/media/registries.lua:11 `PenisLoc = ItemBodyLocation.register("zombolewd:PenisLoc")`; T4 — тот же лог | T2+T4 |
+| ItemTag.register | `ItemTag.register(id) → tag` | порт:b42/42/media/registries.lua:12 `item_penis = ItemTag.register("zombolewd:penis")`; T4 — тот же лог | T2+T4 |
+| CharacterTrait.<CONST> / hasTrait | `CharacterTrait.INSOMNIAC`; `actor:hasTrait(trait) → bool` | vanilla:client/OptionScreens/CharacterCreationProfession.lua:884; vanilla:client/ISUI/ISWorldObjectContextMenu.lua:1068 | T1 |
+| ItemTag.<CONST> / hasTag | `item:hasTag(ItemTag.HOLD_COMPOST) → bool` | vanilla:client/ISUI/ISWorldObjectContextMenu.lua:66 (также :70 `ItemTag.CUT_PLANT`) | T1 |
+| ItemBodyLocation.get | `ItemBodyLocation.get(ResourceLocation.of(bodyLocation)) → bodyLocation` | vanilla:client/OptionScreens/CharacterCreationMain.lua:927 | T1 |
+| IsoDirections.dx / dy | `dir:dx() → number`, `dir:dy() → number` (под гардом `type(dir.dx)=="function"` + pcall) | патч-u10:client/ZomboLewd/ContextMenu/ZomboLewdContextMenu.lua:166 `facingSquareCenter`, :176 гард, :177 `dir:dx(), dir:dy()`; u7 changelog: `getDirectionVector` не существует (комментарий :172). В vanilla вызовов `:dx()/:dy()` нет. | T3 |
+| IsoDirections.N/S/E/W/NE/NW/SE/SW | константы-перечисления (`D.N`, `D.S`, …; противоположные `D.N↔D.S`, `D.E↔D.W`) | патч-u10:client/ZomboLewd/Animation/ZomboLewdAnimationHandler.lua:150 `facingUnit`, :126–129, :135–138; vanilla:client/OptionScreens/CharacterCreationAvatar.lua:20 (`IsoDirections.S`), client/ISUI/ISWorldObjectContextMenu.lua:976 (`IsoDirections.N`), :312 (`IsoDirections.fromIndex`) | T1+T3 |
 
-## 7. B41-ловушки (знание B41 по умолчанию неверно, R13)
-- **getDirectionVector** — метод B41. В B42 отсутствует (ни vanilla, ни порт).
-  Направление — `actor:getDir() → IsoDirections` (vanilla:server/Animal/ISScytheGrassCursor.lua:54).
+## 7. UNVERIFIED — нет ни в одном источнике (сигнатуру НЕ выдумывать)
+Записей нет (P13): все прежние UNVERIFIED-символы переведены в классы (§5–§6):
+CharacterTrait.register / ItemTag.register / ItemBodyLocation.register → T2+T4;
+Events.OnPlayerUpdate → T1+T3; IsoDirections.dx/dy → T3; константы IsoDirections → T1+T3.
+Правило: символ без места вызова ни в одном источнике (T1–T4) попадает сюда + вопрос человеку.
+
+## 8. B41-ловушки (знание B41 по умолчанию неверно, R13)
+- **getDirectionVector** — метод B41. В B42 отсутствует (u7 changelog; комментарий
+  патч-u10:ZomboLewdContextMenu.lua:172). Направление — `actor:getDir() → IsoDirections`
+  (vanilla:server/Animal/ISScytheGrassCursor.lua:54); компоненты — `dir:dx()/dir:dy()`
+  под гардом (T3, §6), константы `IsoDirections.N/...` (T1+T3, §6).
 - **Remove = void** — `Events.<Name>.Remove(fn)` ничего не возвращает (Java Event);
   результат не проверять, не использовать как bool.
 - **hasAction(action) ≠ hasActionType(character, type)** — `hasAction` принимает

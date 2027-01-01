@@ -31,8 +31,8 @@ for rel in required:
 state = json.loads(read("plan/state.json"))
 for key in ("plan_version", "unit_status", "steps", "lock", "human_pending", "open_questions"):
     ok(key in state, f"state.json: нет ключа {key}")
-units = [f"P{i:02d}" for i in range(1, 11)] + ["P12"]
-ok(sorted(state["unit_status"]) == units, "state.json: unit_status != P01..P10,P12")
+units = [f"P{i:02d}" for i in range(1, 11)] + ["P12", "P13"]  # P11 свёрнут в P13
+ok(sorted(state["unit_status"]) == units, "state.json: unit_status != P01..P10,P12,P13")
 STATUSES = {"pending", "in_progress", "awaiting_live_smoke", "done", "blocked", "skipped"}
 for u, s in state["unit_status"].items():
     ok(s in STATUSES, f"state.json: недопустимый статус {u}={s}")
@@ -102,6 +102,26 @@ for h in ("H1", "H2", "H3", "H4", "H5"):
 prog = read("plan/PROGRESS.md")
 for u in units[:9]:
     if state["unit_status"][u] == "done":
+        ok(re.search(rf"\|\s*{u}\s*\|", prog), f"PROGRESS.md: нет строки {u}")
+
+# 8. P13: классы доказательств B42_API + скетчи S01/S09/S10 (остаток P11 свёрнут в P13)
+b42 = read("plan/contracts/B42_API.md")
+for t in ("T1", "T2", "T3", "T4", "UNVERIFIED"):
+    ok(t in b42, f"B42_API.md: нет класса доказательств {t}")
+for sid, phase in (("S01", 0), ("S09", 2), ("S10", 2)):
+    rel = f"plan/sketches/{sid}.md"
+    exists = os.path.isfile(os.path.join(ROOT, rel))
+    ok(exists, f"нет файла: {rel}")
+    if exists:
+        m = re.search(r"```lua\n(.*?)```", read(rel), flags=re.S)
+        ok(bool(m), f"{rel}: нет Lua-каркаса")
+        if m:
+            n = len([l for l in m.group(1).splitlines() if l.strip()])
+            ok(20 <= n <= 40, f"{rel}: {n} строк каркаса вне 20–40")
+    ok(f"sketches/{sid}.md" in read(f"plan/steps/PHASE{phase}.md"),
+       f"PHASE{phase}.md: нет ссылки на sketches/{sid}.md")
+for u in ("P12", "P13"):
+    if state["unit_status"].get(u) == "done":
         ok(re.search(rf"\|\s*{u}\s*\|", prog), f"PROGRESS.md: нет строки {u}")
 
 print(f"checks={checks} errors={len(errors)}")

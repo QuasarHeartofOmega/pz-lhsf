@@ -10,7 +10,7 @@ tests/stub_engine.lua воспроизводит факты ENGINE_API так, �
 ### 2 ВХОДЫ
 ENGINE_API §1–§9 (все пункты); PATCH_HISTORY уроки 3,7,8.
 ### 3 ФАЙЛЫ
-tests/stub_engine.lua (новый; якоря: Stub.new, Stub:tick, Stub:kill, Stub:reconnect, Stub:setServerMode).
+tests/stub_engine.lua — расширить существующий tests/stub_engine.lua (~2.4 КБ, каркас v0.1); сохранить публичный API. Якоря: Stub.new, Stub:tick, Stub:kill, Stub:reconnect, Stub:setServerMode. Скелет: plan/sketches/S01.md.
 ### 4 РЕАЛИЗАЦИЯ
 - Три раздельных состояния: client/server/shared таблицы; режимы SP (isServer()=true, клиентские команды не исполняются), coop, dedicated (getPlayer()=nil).
 - Актёры с серверным хендлом; onlineId отдельное поле: kill → onlineId=-1; reconnect → новый onlineId (26905→26907).

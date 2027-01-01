@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T14:24:41Z",
+  "updated_at": "2027-01-01T14:46:53Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -12,7 +12,8 @@
     "P08": "done",
     "P09": "done",
     "P10": "done",
-    "P12": "done"
+    "P12": "done",
+    "P13": "done"
   },
   "steps": [
     {
@@ -416,5 +417,5 @@
   },
   "human_pending": [],
   "open_questions": [],
-  "notes": "P10 выполнен: tools/validate_plan.py — VALIDATION OK, checks=736 errors=0 (файлы, state.json, S01–S23, зависимости без циклов, 7 разделов и ≤60 строк на шаг, R1–R12, мастер-таблица, H1–H5, PROGRESS). План построения завершён (P01–P10 done). Дальше — реализация по шагам, начиная с S01 (PHASE0)."
+  "notes": "P10 выполнен: tools/validate_plan.py — VALIDATION OK, checks=736 errors=0 (файлы, state.json, S01–S23, зависимости без циклов, 7 разделов и ≤60 строк на шаг, R1–R12, мастер-таблица, H1–H5, PROGRESS). План построения завершён (P01–P10 done). Дальше — реализация по шагам, начиная с S01 (PHASE0). P13 выполнен: B42_API — легенда классов T1–T4+UNVERIFIED, ложные UNVERIFIED сняты (регистры CharacterTrait/ItemTag/ItemBodyLocation → T2+T4 по registries.lua:4–12 и coop-console 42.23; Events.OnPlayerUpdate → T1+T3; IsoDirections.dx/dy → T3; константы IsoDirections → T1+T3), UNVERIFIED пуст. Остаток P11 свёрнут в P13 и закрыт: PHASE0 S01 §3 «расширить существующий tests/stub_engine.lua (~2.4 КБ, каркас v0.1); сохранить публичный API», созданы plan/sketches/S01.md, S09.md, S10.md со ссылками одной строкой из шагов; validate_plan.py расширен под P13/sketches."
 }

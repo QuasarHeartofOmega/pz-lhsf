@@ -29,7 +29,7 @@ R2, R7; прямые вызовы ядра мимо Net на клиенте.
 ### 2 ВХОДЫ
 SCENE_MODEL §1 (origin/slots), §2 (staging); ENGINE_API §5; PATCH_HISTORY уроки 1,2,3,5; PLAN.md «Константы плана».
 ### 3 ФАЙЛЫ
-42/media/lua/server/LHSF/Staging.lua (новый; якоря: Staging.computeOrigin, Staging.assignSlots, Staging.walkTo, Staging.barrier), правки Registry.lua (якорь: Registry.transition staging).
+42/media/lua/server/LHSF/Staging.lua (новый; якоря: Staging.computeOrigin, Staging.assignSlots, Staging.walkTo, Staging.barrier), правки Registry.lua (якорь: Registry.transition staging). Скелет: plan/sketches/S09.md.
 ### 4 РЕАЛИЗАЦИЯ
 - origin — серверная точка; слоты из slots сцены (slotOf не из остатка списка, урок u10).
 - Подход: walkAdj сначала, гейт после (урок u1); гейты только shared/Gates: Euclid ≤1.5 same-z, Chebyshev ≤3 same-z, Manhattan ≤12 z-agnostic.
@@ -49,7 +49,7 @@ R4, R5, R9; локальные «правки гейта» вне shared/Gates. 
 ### 2 ВХОДЫ
 SCENE_MODEL §2–§4 (инварианты дословно); PROTOCOL §3 (Finish/Abort); ENGINE_API §2,§5.
 ### 3 ФАЙЛЫ
-42/media/lua/server/LHSF/Finalize.lua (новый; якоря: Finalize.onFinish, Finalize.onAbort, Finalize.onDeath, Finalize.onDisconnect), правки Registry.lua (якоря: Registry.close, Registry.onDeath, Registry.onDisconnect).
+42/media/lua/server/LHSF/Finalize.lua (новый; якоря: Finalize.onFinish, Finalize.onAbort, Finalize.onDeath, Finalize.onDisconnect), правки Registry.lua (якоря: Registry.close, Registry.onDeath, Registry.onDisconnect). Скелет: plan/sketches/S10.md.
 ### 4 РЕАЛИЗАЦИЯ
 - Finish авторизуется по хендлу участника (не имя, не «любой занятый»); естественный конец только после обеих половин.
 - Закрытие идемпотентно: повторный Finish/Abort по closed — no-op; closing→closed ≤5000 мс.
