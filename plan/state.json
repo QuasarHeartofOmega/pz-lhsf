@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T16:26:17Z",
+  "updated_at": "2027-01-01T12:58:45Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -20,13 +20,14 @@
       "phase": 0,
       "depends_on": [],
       "gate": "unit",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "gates": [
         "R1",
         "R3"
       ],
-      "notes": "Сценарии: onlineId=-1 после смерти; смена onlineId; сброс анимации через N тиков; сервер без ModOptions"
+      "notes": "Сценарии: onlineId=-1 после смерти; смена onlineId; сброс анимации через N тиков; сервер без ModOptions",
+      "attempts": 1
     },
     {
       "id": "S02",
@@ -381,8 +382,8 @@
     }
   ],
   "lock": {
-    "owner": null,
-    "acquired_at": null,
+    "owner": "qwen-shift",
+    "acquired_at": "2027-01-01T12:58:45Z",
     "ttl_minutes": 90
   },
   "human_pending": [],
