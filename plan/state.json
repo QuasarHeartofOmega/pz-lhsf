@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T13:57:44Z",
+  "updated_at": "2027-01-01T14:01:02Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -91,14 +91,20 @@
         "S03"
       ],
       "gate": "unit",
-      "status": "in_progress",
+      "status": "done",
       "commit": null,
       "gates": [
         "R3",
         "R8"
       ],
-      "notes": "",
-      "attempts": 1
+      "notes": "Registry.lua доведён до SCENE_MODEL §1–§4: каноническая машина proposed→accepted→staging→running→closing→closed (transition валидирует переход и хендл участника); issueHandle — монотонный счётчик≠onlineId, таблица handle→actor, reconnect сохраняет хендл/обновляет onlineId; create({participants,origin,animId,slots,deadlines}); close идемпотентен; finish авторизуется по хендлу и только после обеих половин; onDeath/onDisconnect → немедленное closing→closed в том же тике; slotOf из slots сцены (u10); дедлайны 30000/60000/5000 (PLAN.md). Legacy-фасад create(hA,hB,snapA,snapB)/close/finish/get/tick сохранён для Commands.lua — консолидация транспорта на S05. Планировочный эталон Registry и test_registry были legacy (active→closed) — консолидированы под контракт. test_registry.lua переписан: 85 проверок (scene_machine/idempotent_close/finish_by_handle/slot_of + (a) одинаковый onlineId→разные хендлы, (b) повторный close no-op, (c) смерть гасит сцену в том же тике + дедлайны + совместимость legacy-транспорта). assets=unavailable: 214 missing asset из-за sparse-клона без ассетов, манифестных ошибок нет.",
+      "attempts": 1,
+      "gate_results": {
+        "syntax": "pass",
+        "unit": "pass",
+        "assets": "unavailable",
+        "live_smoke": "not_required"
+      }
     },
     {
       "id": "S05",
@@ -403,8 +409,8 @@
     }
   ],
   "lock": {
-    "owner": "qwen-shift",
-    "acquired_at": "2027-01-01T13:57:44Z",
+    "owner": null,
+    "acquired_at": null,
     "ttl_minutes": 90
   },
   "human_pending": [],

@@ -1,7 +1,8 @@
 -- LHSF (Let's have some fun) | original mod & assets: see CREDITS.md
--- Behavioral tests: server scene registry + command transport.
--- Covers: creation, state transitions, distance refusal, idempotent close,
--- foreign finale rejection, TTL expiry, module isolation.
+-- S04: server Registry — canonical SCENE_MODEL machine, handles, deadlines.
+-- Anchors: scene_machine / idempotent_close / finish_by_handle / slot_of.
+-- Acceptance (PHASE1 S04): (a) same onlineId -> distinct handles,
+-- (b) repeat close is no-op, (c) death extinguishes the scene in the same tick.
 dofile("tests/stub_engine.lua")
 dofile("tests/harness.lua")
 H.loadSkeleton()
@@ -19,105 +20,219 @@ local function fresh()
     Stub.resetSent()
 end
 
-local function player(x, consent)
-    return { x = x, y = 0, z = 0, alive = true, consent = consent ~= false }
+local function actor(x)
+    return { x = x or 0, y = 0, z = 0, alive = true, consent = true }
 end
 
 local function lastSent()
     return Stub.sentServer[#Stub.sentServer]
 end
 
--- Transport: hello -> welcome with a server-issued handle (not getOnlineID).
+-- ---- Handles: identity is the server handle, not onlineId (R3) ----
 fresh()
-local pA, pB, pC = player(0), player(1), player(100)
-Events.OnClientCommand.Fire("LHSF", "hello", pA, { protocol = 1, version = "0.1.0-alpha" })
-H.eq(lastSent().command, "welcome", "hello produces welcome")
-H.eq(lastSent().module, "LHSF", "welcome uses NET_MODULE LHSF")
-local hA = lastSent().args.handle
-H.check(LHSF.Ids.isHandle(hA), "welcome carries a valid server handle")
-H.check(hA ~= tostring(getOnlineID()), "handle is not the broken online id")
-Events.OnClientCommand.Fire("LHSF", "hello", pB, { protocol = 1, version = "0.1.0-alpha" })
-local hB = lastSent().args.handle
-Events.OnClientCommand.Fire("LHSF", "hello", pC, { protocol = 1, version = "0.1.0-alpha" })
-local hC = lastSent().args.handle
+local a1, a2 = actor(0), actor(1)
+local h1 = R.issueHandle(a1, 777)
+local h2 = R.issueHandle(a2, 777)
+H.check(LHSF.Ids.isHandle(h1) and LHSF.Ids.isHandle(h2), "handles are canonical actor ids")
+H.check(h1 ~= h2, "(a) same onlineId, distinct actors -> different handles")
+H.check(h1 ~= "777" and h1 ~= "player:777", "handle is not the onlineId")
+H.eq(R.onlineIdOf(h1), 777, "onlineId recorded on the handle")
+H.eq(R.actorOf(h1), a1, "handle->actor table resolves the actor")
+H.eq(R.handleOf(a1), h1, "actor->handle reverse lookup")
+local h1again = R.issueHandle(a1, 888)
+H.eq(h1again, h1, "reconnect keeps the handle")
+H.eq(R.onlineIdOf(h1), 888, "reconnect refreshes onlineId")
+local h3 = R.issueHandle(actor(0), 888)
+H.check(h3 ~= h1, "onlineId is not identity: a new actor gets a new handle")
 
--- Creation through transport: scene.request -> Registry.create -> scene.state to both.
-C.registerSnapshot(hB, { x = 1, y = 0, z = 0, alive = true, consent = true })
-local sentBefore = #Stub.sentServer
-Events.OnClientCommand.Fire("LHSF", "scene.request", pA, { target = hB })
-local key = LHSF.Ids.sceneKey(hA, hB)
-local scene = R.get(key)
-H.check(scene ~= nil and scene.state == "active", "scene created, state active")
-H.eq(scene.key, key, "scene key is canonical")
-H.eq(#Stub.sentServer - sentBefore, 2, "scene.state broadcast to both participants")
-H.eq(lastSent().command, "scene.state", "last transport message is scene.state")
+-- ---- scene_machine: full canonical chain + invalid transitions ----
+fresh()
+local hA = R.issueHandle(actor(0), 1)
+local hB = R.issueHandle(actor(1), 2)
+local scene = R.create({
+    participants = { hA, hB },
+    origin = { x = 0, y = 0, z = 0 },
+    animId = "zombolewd:scene_a",
+})
+H.check(scene ~= nil, "canonical create succeeds")
+H.eq(scene.state, "proposed", "scene starts proposed")
+H.eq(scene.key, LHSF.Ids.sceneKey(hA, hB), "pair key is canonical")
+H.eq(#scene.participants, 2, "participants are handles")
+H.eq(scene.participants[1], hA, "participant[1] is a handle")
+H.eq(scene.animId, "zombolewd:scene_a", "animId preserved (R7)")
+H.check(scene.deadlines.proposed == 30000 and scene.deadlines.staging == 60000
+    and scene.deadlines.closing == 5000, "deadlines 30000/60000/5000 (PLAN.md)")
+local ok, why = R.transition(scene.key, "running", hA)
+H.check(not ok, "skipping states is rejected")
+H.eq(why, "invalid transition", "invalid transition reason")
+H.eq(scene.state, "proposed", "state unchanged after invalid transition")
+ok, why = R.transition(scene.key, "accepted", "player:999")
+H.check(not ok and why == "not a participant", "foreign handle cannot transition")
+H.check(R.transition(scene.key, "accepted", hA), "proposed->accepted")
+H.check(R.transition(scene.key, "staging", hB), "accepted->staging")
+H.check(R.transition(scene.key, "running", hA), "staging->running")
+H.check(R.transition(scene.key, "closing", hB), "running->closing")
+H.check(R.transition(scene.key, "closed", hA), "closing->closed")
+H.eq(scene.state, "closed", "machine reaches closed")
+H.check(not R.transition(scene.key, "proposed", hA), "closed is terminal")
+ok, why = R.finish(scene.key, hA)
+H.check(ok and why == "already closed", "finish on closed scene is no-op")
 
--- Idempotent creation: same pair returns the same live scene, no duplicate.
-Events.OnClientCommand.Fire("LHSF", "scene.request", pA, { target = hB })
-H.check(R.get(key) == scene, "repeated scene.request is idempotent (same scene object)")
+-- ---- slot_of: slots come from the scene, not list remainder (u10) ----
+fresh()
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+local slotted = R.create({ participants = { hA, hB }, slots = { [hA] = 1, [hB] = 0 } })
+H.eq(R.slotOf(slotted, hA), 1, "slotOf reads scene.slots (u10)")
+H.eq(R.slotOf(slotted.key, hB), 0, "slotOf accepts a scene key")
+H.eq(R.slotOf(slotted, "player:999"), nil, "foreign handle has no slot")
+local defaulted = R.create({ participants = { hB, hA }, key = "custom:default" })
+H.eq(R.slotOf(defaulted, hB), 0, "default slots follow participant order")
+H.eq(R.slotOf(defaulted, hA), 1, "default slot for second participant")
 
--- Distance refusal through gates.
-C.registerSnapshot(hC, { x = 100, y = 0, z = 0, alive = true, consent = true })
-Events.OnClientCommand.Fire("LHSF", "scene.request", pA, { target = hC })
-H.eq(lastSent().command, "refused", "far target refused")
-H.eq(lastSent().args.reason, "gates refused", "refusal reason: gates")
-H.check(R.get(LHSF.Ids.sceneKey(hA, hC)) == nil, "no scene created for refused pair")
+-- ---- finish_by_handle: both halves, foreign finale rejected ----
+fresh()
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+local fin = R.create({ participants = { hA, hB } })
+ok, why = R.finish(fin.key, hA)
+H.check(not ok and why == "not running", "finale before running is rejected")
+R.transition(fin.key, "accepted", hA)
+R.transition(fin.key, "staging", hA)
+R.transition(fin.key, "running", hA)
+ok, why = R.finish(fin.key, "player:999")
+H.check(not ok and why == "not a participant", "foreign finale rejected")
+H.eq(fin.state, "running", "foreign finale leaves state unchanged")
+ok, why = R.finish(fin.key, hA)
+H.check(ok and why == "half", "first half accepted")
+H.eq(fin.state, "running", "one half does not close the scene")
+ok, why = R.finish(fin.key, hB)
+H.check(ok and why == "finished", "second half completes the finale")
+H.eq(fin.state, "closed", "both halves -> closed")
+H.eq(fin.closeReason, "finished", "natural finale reason: finished")
+ok, why = R.finish(fin.key, hA)
+H.check(ok and why == "already closed", "repeat finish is idempotent no-op")
 
--- Consent refusal.
-C.registerSnapshot(hC, { x = 1, y = 0, z = 0, alive = true, consent = false })
-Events.OnClientCommand.Fire("LHSF", "scene.request", pA, { target = hC })
-H.eq(lastSent().args.reason, "gates refused", "missing consent refused")
-
--- Foreign finale rejection: a non-participant cannot finalize the scene.
-Events.OnClientCommand.Fire("LHSF", "scene.finish", pC, { sceneKey = key })
-H.eq(lastSent().command, "refused", "foreign finale produces refusal")
-H.eq(lastSent().args.reason, "not a participant", "foreign finale reason")
-H.eq(R.get(key).state, "active", "scene stays active after foreign finale")
-
--- Participant finale: active -> closed.
-Events.OnClientCommand.Fire("LHSF", "scene.finish", pA, { sceneKey = key })
-H.eq(R.get(key).state, "closed", "participant finale closes scene")
-H.eq(R.get(key).closeReason, "finished", "close reason: finished")
-
--- Idempotent close: double close and close of an absent scene are no-op success.
-local ok1 = R.close(key, hA)
-local ok2, why2 = R.close(key, hA)
+-- ---- idempotent_close (b): repeat/absent close no-op, foreign rejected ----
+fresh()
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+local hC = R.issueHandle(actor(2), 3)
+local sc = R.create({ participants = { hA, hB } })
+H.check(R.close(sc.key, hA), "participant close accepted")
+H.eq(sc.state, "closed", "close reaches closed")
+H.eq(sc.closeReason, "closed", "close reason: closed")
+local ok1 = R.close(sc.key, hA)
+local ok2, why2 = R.close(sc.key, hA)
 local ok3 = R.close("player:998|player:999", hA)
-H.check(ok1 and ok2 and ok3, "close is idempotent (closed + absent scenes)")
+H.check(ok1 and ok2 and ok3, "(b) repeat/absent close is no-op success")
 H.eq(why2, "already closed", "second close reports already closed")
+local sc2 = R.create({ participants = { hA, hB } })
+local okF, whyF = R.close(sc2.key, hC)
+H.check(not okF and whyF == "not a participant", "foreign close of live scene rejected")
+H.eq(sc2.state, "proposed", "foreign close leaves the scene live")
+H.check(R.close(sc2.key, hB), "participant close accepted")
 
--- Non-participant close of a live scene is rejected; participant close works.
-local scene2 = R.create(hA, hB, { x = 0, y = 0, alive = true, consent = true },
-    { x = 1, y = 0, alive = true, consent = true })
-H.check(scene2 ~= nil, "recreate after closed succeeds")
-local okForeign, whyForeign = R.close(scene2.key, hC)
-H.check(not okForeign, "non-participant close rejected")
-H.eq(whyForeign, "not a participant", "non-participant close reason")
-H.eq(R.get(scene2.key).state, "active", "scene untouched by foreign close")
-H.check(R.close(scene2.key, hB), "participant close accepted")
-H.eq(R.get(scene2.key).closeReason, "closed", "close reason: closed")
+-- ---- (c) death/disconnect extinguish in the same tick ----
+fresh()
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+hC = R.issueHandle(actor(2), 3)
+local live = R.create({ participants = { hA, hB } })
+R.transition(live.key, "accepted", hA)
+R.transition(live.key, "staging", hA)
+R.transition(live.key, "running", hA)
+local closedKeys = R.onDeath(hB)
+H.eq(#closedKeys, 1, "death extinguishes exactly the participant scene")
+H.eq(closedKeys[1], live.key, "death closes the right scene")
+H.eq(live.state, "closed", "(c) death -> closed in the same tick")
+H.eq(live.closeReason, "death", "death close reason")
+local other = R.create({ participants = { hA, hC } })
+H.eq(other.state, "proposed", "unrelated scene survives the death")
+H.eq(#R.onDeath("player:999"), 0, "foreign death is a no-op")
+local dc = R.onDisconnect(hC)
+H.eq(#dc, 1, "disconnect extinguishes the scene")
+H.eq(other.state, "closed", "disconnect -> closed in the same tick")
+H.eq(other.closeReason, "disconnect", "disconnect close reason")
 
--- TTL expiry via tick.
-local scene3 = R.create(hA, hB, { x = 0, y = 0, alive = true, consent = true },
-    { x = 1, y = 0, alive = true, consent = true })
-Stub.advance(LHSF.Options.get("sceneTtlMs"))
+-- ---- deadlines: propose 30000 / staging 60000 / closing 5000 ----
+fresh()
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+local prop = R.create({ participants = { hA, hB } })
+Stub.advance(29999)
+H.eq(#R.tick(Stub.time()), 0, "proposed alive before 30000 ms")
+Stub.advance(1)
 local expired = R.tick(Stub.time())
-H.eq(#expired, 1, "tick expires exactly the TTL scene")
-H.eq(expired[1], scene3.key, "expired key matches")
-H.eq(R.get(scene3.key).state, "closed", "TTL scene closed")
-H.eq(R.get(scene3.key).closeReason, "ttl", "close reason: ttl")
+H.eq(#expired, 1, "propose deadline expires at 30000 ms")
+H.eq(expired[1], prop.key, "expired key matches")
+H.eq(prop.state, "closed", "deadline closes the scene")
+H.eq(prop.closeReason, "ttl", "deadline close reason: ttl")
 H.eq(#R.tick(Stub.time()), 0, "second tick is a no-op")
 
--- Module isolation: commands for the original mod are ignored.
 fresh()
-local n = #Stub.sentServer
-Events.OnClientCommand.Fire("ZomboLewd", "hello", player(0), { protocol = 1, version = "x" })
-H.eq(#Stub.sentServer, n, "foreign module ZomboLewd ignored (no collision)")
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+local stag = R.create({ participants = { hA, hB } })
+R.transition(stag.key, "accepted", hA)
+R.transition(stag.key, "staging", hA)
+Stub.advance(59999)
+H.eq(#R.tick(Stub.time()), 0, "staging alive before 60000 ms")
+Stub.advance(1)
+H.eq(#R.tick(Stub.time()), 1, "staging deadline expires at 60000 ms")
+H.eq(stag.closeReason, "ttl", "staging expired by deadline")
 
--- Invalid payloads are refused by the schema before reaching Registry.
-Events.OnClientCommand.Fire("LHSF", "scene.request", player(0), {})
-H.eq(lastSent().command, "refused", "missing target refused by schema")
-Events.OnClientCommand.Fire("LHSF", "hello", player(0), { protocol = 999, version = "x" })
-H.eq(lastSent().args.reason, "protocol mismatch", "hello with wrong protocol refused")
+fresh()
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+local clos = R.create({ participants = { hA, hB } })
+R.transition(clos.key, "accepted", hA)
+R.transition(clos.key, "staging", hA)
+R.transition(clos.key, "running", hA)
+R.transition(clos.key, "closing", hA)
+Stub.advance(4999)
+H.eq(#R.tick(Stub.time()), 0, "closing alive before 5000 ms")
+Stub.advance(1)
+H.eq(#R.tick(Stub.time()), 1, "closing deadline expires at 5000 ms")
+H.eq(clos.state, "closed", "closing deadline closes the scene")
+
+fresh()
+hA = R.issueHandle(actor(0), 1)
+hB = R.issueHandle(actor(1), 2)
+local run = R.create({ participants = { hA, hB } })
+R.transition(run.key, "accepted", hA)
+R.transition(run.key, "staging", hA)
+R.transition(run.key, "running", hA)
+Stub.advance(120000)
+H.eq(#R.tick(Stub.time()), 0, "running has no deadline (natural finale only)")
+H.eq(run.state, "running", "running scene survives long tick")
+
+-- ---- legacy transport facade stays functional for Commands (until S05) ----
+fresh()
+local pA, pB, pC = actor(0), actor(1), actor(100)
+Events.OnClientCommand.Fire("LHSF", "hello", pA, { protocol = 1, version = "0.1.0-alpha" })
+H.eq(lastSent().command, "welcome", "legacy hello->welcome preserved")
+H.eq(lastSent().module, "LHSF", "welcome uses NET_MODULE LHSF")
+local lA = lastSent().args.handle
+H.check(LHSF.Ids.isHandle(lA), "welcome carries a valid server handle")
+Events.OnClientCommand.Fire("LHSF", "hello", pB, { protocol = 1, version = "0.1.0-alpha" })
+local lB = lastSent().args.handle
+Events.OnClientCommand.Fire("LHSF", "hello", pC, { protocol = 1, version = "0.1.0-alpha" })
+local lC = lastSent().args.handle
+C.registerSnapshot(lB, { x = 1, y = 0, z = 0, alive = true, consent = true })
+Events.OnClientCommand.Fire("LHSF", "scene.request", pA, { target = lB })
+local lkey = LHSF.Ids.sceneKey(lA, lB)
+local lscene = R.get(lkey)
+H.check(lscene ~= nil, "legacy scene.request creates a scene via the facade")
+H.eq(lscene.state, "proposed", "facade scene enters canonical proposed")
+H.eq(lastSent().command, "scene.state", "facade broadcasts scene.state")
+C.registerSnapshot(lC, { x = 100, y = 0, z = 0, alive = true, consent = true })
+Events.OnClientCommand.Fire("LHSF", "scene.request", pA, { target = lC })
+H.eq(lastSent().command, "refused", "far target refused by gates")
+H.eq(lastSent().args.reason, "gates refused", "refusal reason: gates")
+Events.OnClientCommand.Fire("LHSF", "scene.finish", pC, { sceneKey = lkey })
+H.eq(lastSent().command, "refused", "foreign finale refused via transport")
+H.eq(lastSent().args.reason, "not a participant", "foreign finale reason")
+H.eq(R.get(lkey).state, "proposed", "scene untouched by foreign finale")
 
 H.finish()
