@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T13:10:06Z",
+  "updated_at": "2027-01-01T13:10:13Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -44,7 +44,7 @@
       ],
       "gate": "unit",
       "status": "done",
-      "commit": null,
+      "commit": "ef53c21",
       "gates": [
         "R1",
         "R5",
