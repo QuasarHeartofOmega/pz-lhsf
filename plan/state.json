@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-01T15:21:25Z",
+  "updated_at": "2027-01-02T13:09:14Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -140,13 +140,14 @@
         "S05"
       ],
       "gate": "unit",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "gates": [
         "R2",
         "R4"
       ],
-      "notes": ""
+      "notes": "",
+      "attempts": 1
     },
     {
       "id": "S07",
@@ -418,8 +419,8 @@
     }
   ],
   "lock": {
-    "owner": null,
-    "acquired_at": null,
+    "owner": "lhsf-executor",
+    "acquired_at": "2027-01-02T13:09:14Z",
     "ttl_minutes": 90
   },
   "human_pending": [],
