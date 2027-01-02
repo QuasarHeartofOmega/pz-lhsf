@@ -1,6 +1,6 @@
 {
   "plan_version": 1,
-  "updated_at": "2027-01-02T13:09:14Z",
+  "updated_at": "2027-01-02T13:14:59Z",
   "unit_status": {
     "P01": "done",
     "P02": "done",
@@ -140,14 +140,20 @@
         "S05"
       ],
       "gate": "unit",
-      "status": "in_progress",
+      "status": "done",
       "commit": null,
       "gates": [
         "R2",
         "R4"
       ],
-      "notes": "",
-      "attempts": 1
+      "notes": "Renderer.lua расширен, legacy-фасад (applySceneState/isOwnActor/reset/mirrors) сохранён; якоря onMirror/applyOwnActor/render. onMirror: строгая Schema.validate канонического Mirror (PROTOCOL §3) + ЛОКАЛЬНАЯ КОПИЯ состояния — серверная таблица не хранится и не мутируется (R2); состояние только из машины SCENE_MODEL §2. applyOwnActor: двойной гард — серверный хендл == Net.handle И объект == getPlayer(); чужой хендл / чужой объект / не-участник → отказ до любого эффекта (R2). render: per-tick вход, регистрация на Events.OnPlayerUpdate.Add (B42_API §6, T1+T3); чужие участники вообще не резолвятся в объекты актёров. R4 (уроки 2,5): записей координат нет ни в одном состоянии машины — геометрия серверная (origin/slots считает S09), клиент фиксирует read-only placement intent (slot из scene.slots, u10); счётчик стаба 0 за 30 тиков proposed→accepted→staging→running→closing→closed. Анимация: один lease (R8) на staging/running, renew каждый тик против сброса движка ~35 мс / 2 тика стаба (ENGINE_API §5); при наличии LHSF.Lease (S12) renew делегируется ему — второго механизма удержания нет; lease и placement гаснут на closing/closed. R13: заземлённого сеттера анимации/координат в B42_API нет → единый effect-порт Renderer.effects в продакшене не привязан (Java-методы не изобретались), в тестах привязан к стабу; animId берётся из серверной сцены (SP/coop-host, прецедент client/Net.localHandle). Ограничение честно: текущий wire Mirror несёт только sceneKey/state/actors/ttlMs, поэтому на dedicated-клиенте (Registry отсутствует) animId недоступен → эффекта нет; расширение wire — зона S09/S12 через ADR, контракты в S06 не менялись. test_renderer.lua 78 проверок (a/b/c + якоря + локальная копия + отказ чужому + R8-делегат + dedicated/SP + tick-хук); test_contracts S06-группа → test_renderer.lua, pending S06 снят. syntax/unit pass (contracts 15, gates 17, ids 26, net 48, registry 85, renderer 78, schema 28, shared 12, stub 10), assets unavailable (sparse), ci_guards OK, validate_plan 758 OK.",
+      "attempts": 1,
+      "gate_results": {
+        "syntax": "pass",
+        "unit": "pass",
+        "assets": "unavailable",
+        "live_smoke": "not_required"
+      }
     },
     {
       "id": "S07",
@@ -419,8 +425,8 @@
     }
   ],
   "lock": {
-    "owner": "lhsf-executor",
-    "acquired_at": "2027-01-02T13:09:14Z",
+    "owner": null,
+    "acquired_at": null,
     "ttl_minutes": 90
   },
   "human_pending": [],

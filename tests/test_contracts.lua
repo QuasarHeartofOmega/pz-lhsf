@@ -167,7 +167,7 @@ local phase1 = {
     { step = "S05", label = "Commands+Net+handshake",
       files = { "tests/test_net.lua" } },
     { step = "S06", label = "Renderer",
-      files = { "tests/test_schema.lua" } },
+      files = { "tests/test_renderer.lua" } },
     { step = "S07", label = "log limiter",
       files = { "tests/test_log.lua" } },
 }
